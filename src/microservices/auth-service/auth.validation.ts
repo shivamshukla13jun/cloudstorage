@@ -15,8 +15,8 @@ export const authRegistrationSchema = z.object({
 
 // User Login Schema
 export const authLoginSchema = z.object({
-  email: z.string().email('Invalid email format'),
-  password: z.string()
+  email: z.string().email('Invalid email format').describe('User email'),
+  password: z.string().describe('User password')
 });
 
 // Password Change Schema

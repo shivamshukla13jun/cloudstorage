@@ -1,6 +1,7 @@
 // Define allowed origins
 const allowedOrigins = [
   'http://localhost:5173',  // Allow this URL
+  'http://localhost:3000',  // Allow this URL
   'http://192.168.168.41:5175',  // Allow this URL
   'https://.net', // You can add more URLs here
   'https://staging.crm..net', // You can add more URLs here

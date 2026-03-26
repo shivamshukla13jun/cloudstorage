@@ -11,6 +11,7 @@ export interface IUserDocument extends Document {
   role: Role;  // Changed from Role[] to Role
   isActive: boolean;
   isBlocked: boolean;
+  subscription: 'FREE' | 'BASIC' | 'PRO' | 'ENTERPRISE';
   createdBy?: Types.ObjectId;
   updatedBy?: Types.ObjectId;
   matchPassword(enteredPassword: string,password:string): Promise<boolean>;
@@ -67,6 +68,12 @@ const userSchema: Schema<IUserDocument> = new Schema(
     updatedBy: {
       type: Schema.Types.ObjectId,
       ref: 'User',
+    },
+    subscription: {
+      type: String,
+      required: true,
+      enum: ['FREE', 'BASIC', 'PRO', 'ENTERPRISE'],
+      default: 'FREE',
     },
   },
   {

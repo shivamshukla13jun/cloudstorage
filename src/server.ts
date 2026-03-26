@@ -12,8 +12,10 @@ import connectDB from 'config/database';
 import createDefaultUsers from 'seeders';
 import { corsOptions } from 'utils/CorsOptions';
 import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from 'swagger';
 import config from 'config';
 import path from 'path';
+import { minioClient } from 'libs/minio';
 
 const app: Express = express();
 
@@ -69,16 +71,25 @@ const attemptDatabaseConnection = async () => {
     isDatabaseConnected = true;
     console.log('✅ MongoDB connected successfully');
     
+    // Initialize MinIO buckets
+    await minioClient.initializeBuckets();
+    console.log('✅ MinIO initialized successfully');
+    
     // Seed default data
     await createDefaultUsers();
     
     // Apply middleware
     app.use(checkDatabaseConnection);
- 
-    
-    // // Mount Swagger UI
-    // app.use('/api-docs', swaggerUi.serve);
-    // app.get('/api-docs', swaggerUi.setup(swaggerDocument));
+
+    // Mount Swagger UI
+    app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+      explorer: true,
+      customCss: '.swagger-ui .topbar { display: none }',
+      customSiteTitle: 'Cloud Storage API Documentation',
+      swaggerOptions: {
+        persistAuthorization: true
+      }
+    }));
     
     // Mount routes
     app.use(rootRouter);
@@ -91,6 +102,7 @@ const attemptDatabaseConnection = async () => {
     app.listen(config.PORT, () => {
       console.log(`🚀 Server is running on port ${config.PORT}`);
       console.log(`📚 Swagger UI is available at http://localhost:${config.PORT}/api-docs`);
+      console.log(`🗂️  MinIO Console is available at http://localhost:9001`);
     });
   } catch (err) {
     isDatabaseConnected = false;

@@ -6,6 +6,7 @@
 // Import all microservice configs
 import authServiceConfig from 'microservices/auth-service/config.json';
 import userServiceConfig from 'microservices/user-service/config.json';
+import fileStorageServiceConfig from 'microservices/file-service/config.json';
 // Define the interface for microservice config
 interface MicroserviceConfig {
   baseUrl: string;
@@ -20,6 +21,7 @@ export const microservicesConfig: Record<string, MicroserviceConfig> = {
  
   auth: authServiceConfig  as MicroserviceConfig,
   user: userServiceConfig  as MicroserviceConfig,
+  fileStorage: fileStorageServiceConfig  as MicroserviceConfig,
 };
 // Default export
 export default microservicesConfig;
